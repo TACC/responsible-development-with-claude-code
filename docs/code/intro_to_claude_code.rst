@@ -123,13 +123,112 @@ On Windows, run the following in PowerShell:
 
     irm https://claude.ai/install.ps1 | iex
 
-Once the installation finishes, open a terminal, change into your project directory, and run ``claude``. The first time you start it, you will be prompted to sign in with your Claude account or Console credentials.
+Once the installation finishes, open a terminal, change into your project directory, and run ``claude``.
 
 .. code-block:: console
 
     $ cd /path/to/your/project
     $ claude
 
+The first time you start it, you will be prompted to pick your color mode
+
+.. figure:: images/claude-cli-select-mode.png
+    :width: 600px
+    :align: center
+
+    Claude Code CLI - select mode
+
+and then prompted to sign in with your Claude account or Console credentials.
+
+.. figure:: images/claude-cli-login-with-sub.png
+    :width: 600px
+    :align: center
+
+    Claude Code CLI - login with subscription
+
+Hitting return here will open up a browser window where you can sign in to your Claude account
+
+.. figure:: images/claude-cli-browser-login.png
+    :width: 600px
+    :align: center
+
+    Claude Code CLI - browser login
+
+and then authorize the CLI.
+
+.. figure:: images/claude-cli-browser-auth.png
+    :width: 600px
+    :align: center
+
+    Claude Code CLI - browser authorization
+
+After you approve the request, the browser will confirm that you are logged in and you can return to your
+terminal.
+
+.. figure:: images/claude-cli-logged-in.png
+    :width: 600px
+    :align: center
+
+    Claude Code CLI - back to terminal
+
+Hit return and you will land at the interactive prompt in your terminal, where Claude Code will be ready to use.
+
+.. figure:: images/claude-cli-main-screen.png
+    :width: 600px
+    :align: center
+
+    Claude Code CLI - main screen
+
+With both the Desktop and CLI versions of Claude Code, the login will be cached for some period of time and then you
+will be asked to login again. This is typically around 30 days (even though short-lived access tokens are refreshing
+in the background for you more frequently).
+
+Visual Studio Code
+~~~~~~~~~~~~~~~~~~
+
+If you are a `VS Code <https://code.visualstudio.com/>`_ user, the Visual Studio Code extension brings Claude
+Code into your editor as a graphical panel, with inline diffs, file mentions, and conversation history alongside
+your code.
+
+1. Open VS Code and go to the Extensions view (``Cmd+Shift+X`` on macOS or ``Ctrl+Shift+X`` on Windows and Linux).
+
+.. figure:: images/vscode-claude-code-plugin.png
+    :width: 600px
+    :align: center
+
+    VS Code Extensions view - search for Claude Code
+
+
+2. Search for "Claude Code" and click **Install** on the extension published by `Anthropic <https://marketplace.visualstudio.com/items?itemName=anthropic.claude-code>`_.
+3. Open your project folder, then click the Claude icon in the editor toolbar or sidebar to start a session.
+
+.. figure:: images/vscode-claude-code-sidebar.png
+    :width: 600px
+    :align: center
+
+    VS Code with Claude Code in the sidebar
+
+The first time you open the panel, you will be prompted to sign in with your Claude account or Console
+credentials, just as with the CLI. The extension shares its login and settings with the CLI, so if you have
+already authenticated in your terminal you may not need to sign in again. If you prefer to work in the
+integrated terminal instead of the graphical panel, you can still run ``claude`` from VS Code's built-in terminal
+(``Ctrl + ``` on macOS and ``Ctrl + ``` on Windows and Linux) and the CLI will connect to your editor
+automatically.
+
+.. figure:: images/vscode-claude-code-terminal.png
+    :width: 600px
+    :align: center
+
+    VS Code with Claude Code in the terminal
+
+Also, if you prefer to have Claude Code always use the integrated terminal, you can change the following
+setting.
+
+.. figure:: images/vscode-claude-code-set-use-terminal.png
+    :width: 600px
+    :align: center
+
+    VS Code with Claude Code - Use terminal setting
 
 .. note:: Session handoff between surfaces
 
