@@ -12,7 +12,7 @@ students should be able to:
 * Understand the Claude plans
 * Understand the UI and Projects.
 * Know how to work with models, effort levels, and permission modes.
-* Guide and customize the behavior of Claude Code with CLAUDE.md, settings.json, and memory.
+* Guide and customize the behavior of Claude Code with CLAUDE.md and settings.json.
 
 
 What are AI Coding Agents?
@@ -258,3 +258,256 @@ setting.
    |                | mobile (monitor  | ``/remote-control`` (``/rc``)      | original machine, which must stay on with the        |
    |                | only)            |                                    | terminal open.                                       |
    +----------------+------------------+------------------------------------+------------------------------------------------------+
+
+
+The UI and Projects
+-------------------
+
+For the purposes of this workshop, we will be using the Desktop version of Claude Code. This version is easy to
+setup and provides a visual interface for reviewing changes, managing multiple sessions side by side, and
+approving actions without having to remember any commands. In addition, it also provides a built-in web browser,
+file browser, and an integrated terminal, all without leaving the interface. This version will be better suited
+to those unfamiliar or uncomfortable with the terminal.
+
+Once the app is open and you select the ``Code`` tab, you will see a sidebar listing your sessions, grouped by
+the project folder each one was started in. Selecting a project from the sidebar lets you resume earlier work
+or start a fresh session scoped to that directory. If this is the first time opening the app, the sidebar will
+most likely be empty, so you will need to add a project folder before starting your first session.
+
+.. figure:: images/claude-desktop-code-tab.png
+    :width: 600px
+    :align: center
+
+    Claude Desktop - Code tab with an empty project sidebar
+
+What are sessions?
+~~~~~~~~~~~~~~~~~~
+
+A **session** is a single conversation with Claude that is tied to a specific project folder. Each session keeps
+its own history, context, and file changes, so you can work on several tasks at once without them interfering
+with one another. Closing the app does not delete a session; you can find it in the sidebar later and pick up
+right where you left off.
+
+Because every session is scoped to the folder it was started in, Claude reads and edits files within that project
+by default. This keeps your work organized and limits the impact of any change Claude makes. A project can have
+many sessions.
+
+.. note:: Session types
+
+   Sessions can run in different environments. A **local** session runs on your own machine and has direct
+   access to your project files, while a **remote** session runs on cloud infrastructure or an SSH remote host
+   and keeps going even if your computer is turned off. In this case, the project files are remote as well.
+   For this workshop, we will only use local sessions.
+
+Projects
+~~~~~~~~
+
+Projects are the folders that sessions are scoped to. A project can be an existing codebase, a folder of
+documents, or an empty directory you create for a new idea. Each project appears as a group in the sidebar,
+and every session started in that folder is listed beneath it.
+
+To add a project, start a new session and choose the folder you want Claude to work in using the file browser.
+Once added, the project stays in the sidebar so you can return to it at any time.
+
+.. tip:: Choosing a project folder
+
+   Pick a folder that contains only the files related to the task at hand. Avoid broad locations such as your
+   home directory or ``Documents`` folder, since Claude can access everything inside the project and a narrower
+   scope makes its changes easier to review.
+
+With the ``+ New`` option selected in the left sidebar, click the ``Choose folder`` button at the bottom of the
+prompt box (or the ``Choose a folder to work in`` link in the center of the screen) to open the file browser.
+Navigate to the folder you want to work in, or create a new empty folder for this workshop, and click ``Open``
+to confirm your choice.
+
+.. figure:: images/claude-desktop-open-project-folder.png
+    :width: 600px
+    :align: center
+
+    Claude Desktop - Choose a project folder
+
+Once the folder is selected, it appears in the prompt box and the sidebar, and you are ready to type your first
+prompt. Claude will use that folder as its working directory for the whole session.
+
+Other UI Elements
+~~~~~~~~~~~~~~~~~
+
+In the upper right corner of the app window, you will find a sidebar button. This opens up the right sidebar which
+gives you access to the Changes window, web browser, files browser, and the integrated terminal.
+
+.. figure:: images/claude-desktop-right-sidebar.png
+    :width: 600px
+    :align: center
+
+    Claude Desktop - right sidebar
+
+Of course, at the bottom of the window is the prompt box where most of your interaction with Claude will
+take place. Type your request in plain language and press ``Enter`` to send it (use ``Shift-Enter`` if you
+want to send multi-line prompts).
+
+.. figure:: images/claude-desktop-prompt-box.png
+    :width: 600px
+    :align: center
+
+    Claude Desktop - prompt box
+
+
+Models, Effort, and Permissions
+-------------------------------
+
+At the bottom of the prompt box you will find several controls that shape how Claude works on your request.
+From left to right, these let you choose the **model**, set the **effort** level, and pick a **permission mode**
+for the session.
+
+Model
+~~~~~
+
+The model selector determines which Claude model handles your requests. Larger models are better suited to
+complex, multi-step work such as refactoring a codebase or debugging a subtle problem, while smaller models
+respond faster and are a good fit for quick questions and simple edits.
+
+Click the model name in the prompt box to see the available options. You can switch models between prompts
+without starting a new session, so it is easy to begin with a faster model and move to a more capable one
+if the task turns out to be harder than expected. Here we see six models starting from Haiku 4.5 at the bottom
+up to Opus 5.5 at the top of the list. For this workshop, Sonnet 5.5 is a good default because it balances
+speed and capability, and you can always move up to Opus 5.5 if a task proves too difficult.
+
+.. figure:: images/claude-desktop-select-model.png
+    :width: 600px
+    :align: center
+
+    Claude Desktop - select model
+
+The table below summarizes the current models.
+
+.. list-table:: Current Claude models (USD, standard rates). Input, Output, Cache read $ per MTok.
+   :header-rows: 1
+   :widths: 16 10 10 10 10 32
+
+   * - Model
+     - Input
+     - Output
+     - Cache read
+     - Context window
+     - Best for
+   * - Claude Fable 5.2 (``claude-fable-5-2``)
+     - $8
+     - $40
+     - $0.20
+     - 1M
+     - Demanding reasoning and long-horizon agentic work. Use it when Opus 5.5 at higher effort still falls short on your evals.
+   * - Claude Opus 5.5 (``claude-opus-5-5``)
+     - $4
+     - $20
+     - $0.20
+     - 1M
+     - Long-running agentic coding and knowledge work. Anthropic's suggested starting point for most workloads.
+   * - Claude Sonnet 5.5 (``claude-sonnet-5-5``)
+     - $2
+     - $10
+     - $0.10
+     - 1M
+     - The best combination of speed and intelligence. A good default for production workloads where latency and cost matter.
+   * - Claude Haiku 5.5 (``claude-haiku-5-5``)
+     - $0.10 (prompts up to 100K); $0.50 (over 100K)
+     - $0.50 (up to 100K); $2.50 (over 100K)
+     - $0.01 (up to 100K); $0.05 (over 100K)
+     - 1M
+     - High-volume, latency-sensitive tasks such as classification, extraction, and routing.
+   * - Claude Opus 5
+     - $5
+     - $25
+     - $0.50
+     - 1M
+     - Previous-generation Opus. Opus 5.5 is cheaper per token, so this is mainly relevant if you're pinned to it.
+   * - Claude Sonnet 5
+     - $2
+     - $10
+     - $0.20
+     - 1M
+     - Previous-generation Sonnet at the same base price as Sonnet 5.5, but with a higher cache-read price. Sonnet 5.5 is the better pick for new work.
+   * - Claude Haiku 4.5
+     - $1
+     - $5
+     - $0.10
+     - 200K
+     - Older small model with a smaller context window and 64K max output. Haiku 5.5 is cheaper per token for prompts up to 100K.
+
+.. note:: Fable
+
+   Fable is available on all the Claude paid plans (Pro, Max, Ultra, Team, and Enterprise). Among the current
+   UT Austin `Claude EDU plans (Campus, Standard, Standard HIPAA, Premium, and Premium HIPAA) <https://cloud.wikis.utexas.edu/wiki/spaces/AIStudioPublic/pages/1417707854/Plans+and+Offerings>`_,
+   it is only available with the Claude EDU Premium plan.
+
+
+Effort
+~~~~~~
+
+Most current Claude models accept an **effort** setting that controls how much thinking (plus checking its work)
+and token spend the model applies to a task. Lower effort levels favor speed and cost, while higher levels give
+the model room to reason more carefully on difficult problems. For this workshop, the default/recommended effort
+level (medium) is a sensible starting point. If results fall short, try raising the effort before moving to a
+larger model, since that is often a cheaper fix than switching from Sonnet 5.5 to Opus 5.5.
+
+.. figure:: images/claude-desktop-select-effort.png
+    :width: 600px
+    :align: center
+
+    Claude Desktop - select effort
+
+
+Permission Modes
+~~~~~~~~~~~~~~~~
+
+Claude Desktop's Code tab lets you choose a **permission mode** that controls how much Claude can do on its own
+before it stops to ask for your approval. The mode determines whether Claude asks before it edits files,
+runs shell commands, or takes other actions on your computer.
+
++-----------------------+------------------------------------------------+--------------------------+----------------------------------------------+
+| Mode                  | What runs without asking                       | Best for                 | Recommendation                               |
++=======================+================================================+==========================+==============================================+
+| ``auto``              | Everything, with background safety checks. A   | Long tasks, reducing     | Recommended for long tasks you trust the     |
+|                       | separate classifier model reviews actions and  | prompt fatigue           | general direction of. It's the built-in      |
+|                       | blocks risky ones, such as curl piped to bash, |                          | starting mode in terminal and VS Code        |
+|                       | force pushes, production deploys, and sending  |                          | sessions on Claude Code v2.1.283 or later.   |
+|                       | sensitive data to external endpoints.          |                          | It reduces prompts but doesn't guarantee     |
+|                       |                                                |                          | safety, so don't rely on it for sensitive    |
+|                       |                                                |                          | operations.                                  |
++-----------------------+------------------------------------------------+--------------------------+----------------------------------------------+
+| ``manual``            | File reads inside your working directories and | Sensitive work,          | Recommended for sensitive work and           |
+|                       | other actions that need no approval, such as   | unfamiliar code          | unfamiliar code. The safest interactive      |
+|                       | starting a subagent. Prompts before most file  |                          | mode.                                        |
+|                       | edits, shell commands, and network access.     |                          |                                              |
++-----------------------+------------------------------------------------+--------------------------+----------------------------------------------+
+| ``acceptEdits``       | Reads, file edits, and common filesystem       | Iterating on code you're | Recommended when you review changes          |
+|                       | commands (``mkdir``, ``touch``, ``rm``,        | reviewing                | afterward, in your editor or with git diff,  |
+|                       | ``rmdir``, ``mv``, ``cp``, ``sed``) inside     |                          | instead of approving each edit.              |
+|                       | your working directory. Other Bash commands,   |                          |                                              |
+|                       | out-of-scope paths, and protected paths still  |                          |                                              |
+|                       | prompt.                                        |                          |                                              |
++-----------------------+------------------------------------------------+--------------------------+----------------------------------------------+
+| ``plan``              | Reads, plus exploratory shell commands. Claude | Exploring a codebase     | Recommended as a first step on unfamiliar    |
+|                       | researches and writes a plan, and edits stay   | before changing it       | code. Approving the plan switches to another |
+|                       | blocked until you approve it. When auto mode   |                          | mode.                                        |
+|                       | is available, a classifier reviews shell       |                          |                                              |
+|                       | commands instead of prompting you.             |                          |                                              |
++-----------------------+------------------------------------------------+--------------------------+----------------------------------------------+
+| ``bypassPermissions`` | Everything. Disables prompts and safety        | Isolated containers and  | Not recommended outside isolated containers  |
+|                       | checks, including writes to protected paths.   | VMs only                 | or VMs. It offers no protection against      |
+|                       | Deny rules, ask rules, and recognized          |                          | prompt injection or unintended actions, and  |
+|                       | critical-path rm commands still apply.         |                          | the docs point to auto mode instead.         |
++-----------------------+------------------------------------------------+--------------------------+----------------------------------------------+
+
+For this workshop, start with the **auto** mode (the default), which lets Claude work through long tasks without
+prompting you for every action while a separate classifier model blocks risky ones. If you are working with
+sensitive data or unfamiliar code, switch to **manual** so you approve each potentially impactful action
+yourself. Avoid **bypassPermissions** unless you are working in an isolated container or VM, since Claude could
+then modify or delete files without confirmation. In general, auto mode does better than manual at catching
+dangerous commands because of human prompt fatigue.
+
+.. figure:: images/claude-desktop-select-permission-mode.png
+    :width: 600px
+    :align: center
+
+    Claude Desktop - select permission mode
+
