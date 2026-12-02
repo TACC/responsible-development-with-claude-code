@@ -1,0 +1,10 @@
+{% extends "!footer.html" %}
+{% block extrafooter %}
+    {{ super() }}
+
+    <div id="footer-extra" style="margin-top: 10px;">
+        <img style="width:40px;height:40px;vertical-align:middle" src="{{ pathto('_static/opor4-03_0.png', 1) }}">
+        <span>Sponsored by the University of Texas Open Source Program Office (<a href="https://opensource.utexas.edu/">UT-OSPO</a>)</span>
+    </div>
+
+{% endblock %}
