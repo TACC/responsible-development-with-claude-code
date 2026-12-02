@@ -117,13 +117,14 @@ Step 3: Sign In to GitHub
 * [ ] When prompted, choose:
 
   * **GitHub.com**
-  * **HTTPS**
+  * **HTTPS** or **SSH**
   * **Login with a web browser**
 
 * [ ] Copy the one-time code shown in the terminal, press Enter, and
   complete the sign-in in your browser.
 
-Choosing HTTPS means you do not need to create SSH keys.
+Choosing HTTPS means you do not need to create SSH keys, though if you choose SSH and no key is found on your
+computer, ``gh auth login`` will offer to create them for you.
 
 
 Step 4: Tell git Who You Are
