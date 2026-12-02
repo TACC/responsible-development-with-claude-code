@@ -352,8 +352,8 @@ want to send multi-line prompts).
     Claude Desktop - prompt box
 
 
-Models, Effort, and Permissions
--------------------------------
+Models, Effort, and Permission Modes
+------------------------------------
 
 At the bottom of the prompt box you will find several controls that shape how Claude works on your request.
 From left to right, these let you choose the **model**, set the **effort** level, and pick a **permission mode**

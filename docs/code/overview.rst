@@ -9,5 +9,7 @@ features or refactoring, all while working in your actual project environment.
 .. toctree::
    :maxdepth: 2
 
+   prerequisites
    intro_to_claude_code 
+   using_claude_code
 
