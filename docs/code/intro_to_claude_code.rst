@@ -510,3 +510,11 @@ dangerous commands because of human prompt fatigue.
 
     Claude Desktop - select permission mode
 
+
+Additional Resources
+--------------------
+
+* `Claude Code Docs <https://code.claude.com/docs/en/overview>`_
+* `Claude Code Permission Modes <https://code.claude.com/docs/en/permission-modes>`_
+* `Claude Code Subscription Plan Pricing <https://claude.com/pricing>`_
+* `VS Code <https://code.visualstudio.com/>`_
