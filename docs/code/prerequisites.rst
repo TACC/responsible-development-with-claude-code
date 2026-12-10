@@ -117,14 +117,14 @@ Step 3: Sign In to GitHub
 * [ ] When prompted, choose:
 
   * **GitHub.com**
-  * **HTTPS** or **SSH**
+  * **HTTPS**
   * **Login with a web browser**
 
 * [ ] Copy the one-time code shown in the terminal, press Enter, and
   complete the sign-in in your browser.
 
-Choosing HTTPS means you do not need to create SSH keys, though if you choose SSH and no key is found on your
-computer, ``gh auth login`` will offer to create them for you.
+Choosing HTTPS means you do not need to create SSH keys. The GitHub CLI (gh) always communicates with GitHub's
+API over HTTPS using your OAuth token or Personal Access Token anyway.
 
 
 Step 4: Tell git Who You Are
@@ -140,7 +140,9 @@ Step 4: Tell git Who You Are
 .. tip::
 
    If you prefer not to expose your email address in commits, use the
-   ``noreply`` address shown in your GitHub email settings.
+   ``noreply`` address shown in your `GitHub email settings <https://github.com/settings/emails>`_ page.
+   Scroll down to the **Keep my email addresses private** option and turn it on. GitHub will then show a
+   private address you can use for commits. The address has the form ``ID+username@users.noreply.github.com``.
 
 
 Step 5: Verify Everything

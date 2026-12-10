@@ -11,16 +11,17 @@ Topics will include:
 * Use Claude Code to work with an existing Python project.
 * Integrate with GitHub.
 * Guiding Claude Code with CLAUDE.md and settings.json.
-* Go through the build/debug cycle.
+* Go through the build/debug/test cycle.
 * Write unit tests.
 * Refactor the code.
 * Skills, sub-agents, and MCP servers.
+* Remote control
 
 
 .. toctree::
    :maxdepth: 2
    :caption: Contents:
-   
+
    code/overview
 
 

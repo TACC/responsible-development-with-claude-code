@@ -12,7 +12,6 @@ students should be able to:
 * Understand the Claude plans
 * Understand the UI and Projects.
 * Know how to work with models, effort levels, and permission modes.
-* Guide and customize the behavior of Claude Code with CLAUDE.md and settings.json.
 
 
 What are AI Coding Agents?
@@ -245,7 +244,7 @@ setting.
    |                |                  |                                    | handoff).                                            |
    +----------------+------------------+------------------------------------+------------------------------------------------------+
    | Terminal       | Desktop app      | ``/desktop`` (``/app``), run in    | macOS or x64 Windows, plus a paid subscription.      |
-   |                |                  | the CLI                            |                                                      | 
+   |                |                  | the CLI                            |                                                      |
    +----------------+------------------+------------------------------------+------------------------------------------------------+
    | Terminal       | Desktop app      | ``/resume``, run in the Desktop    | Lists terminal sessions to continue in the app       |
    |                |                  | prompt box                         |                                                      |
