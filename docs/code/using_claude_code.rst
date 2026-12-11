@@ -375,8 +375,117 @@ prevents Python from writing ``.pyc`` bytecode files and ``__pycache__`` folders
 **UV_NO_PROGRESS** which disables the animated progress bars that the ``uv`` package manager normally draws,
 which keeps the output clean and easy to read when Claude runs ``uv`` commands in a non-interactive session.
 
-Working with the codebase
+Working with the Codebase
 -------------------------
+
+Now that we have everything set up, let's start exploring the project with Claude. We should have a session in
+the project folder going since we ran the ``/init`` command (if not, click the **+ New** button in the left
+sidebar to start a new session). Even though we already set up the tools we need in the
+:ref:`prerequisite-setup` section, it's worth confirming that Claude recognizes them. In the prompt box, type:
+
+.. code-block:: text
+    :caption: Claude Code Prompt
+
+    > is my setup OK?
+
+The response from Claude should be a table with seven tests (PASS/FAIL), one for each of the tools and settings
+we configured earlier. If any of them show FAIL, there will be suggestions on how to fix them.
+
+.. figure:: images/claude-desktop-check-setup.png
+    :width: 600px
+    :align: center
+
+    Claude Desktop - check our setup
+
+Wait! How did Claude know about the particular tools we installed and how to check for them? We never listed
+them in the prompt. If you were paying close attention to Claude was saying as it was thinking, you might have
+seen it mention loading a skill. You can also click on the response text, "Ran a command, ran skill", to expand
+it and see the details. You'll find that Claude loaded a skill that describes how to verify the project's setup,
+along with the commands it ran to check each tool.
+
+.. figure:: images/claude-desktop-expand-response-tool-calls.png
+    :width: 600px
+    :align: center
+
+    Claude Desktop - expand response tool calls
+
+Skills are a powerful way to give Claude project-specific knowledge without repeating it in every prompt.
+The ``/init`` command generated a ``CLAUDE.md`` file that Claude reads at the start of each session, and the
+skill we installed (located in the project codebase at ``.claude/skills/dev-env-preflight``) extends that context
+with the exact steps for verifying the tools. Because Claude only loads a skill when it is relevant to your
+request, the rest of your conversation stays uncluttered. We will talk about Skills and how to create them in
+a later section.
+
+With the setup confirmed, we can move on to the codebase itself. Since the Python code we're working with is
+unknown to everyone, let's ask Claude to analyze the project code and tells us about it.  Click in the prompt
+box again and type:
+
+.. code-block:: text
+    :caption: Claude Code Prompt
+
+    > Explore this project and explain the current architecture, technologies, important folders and how the main pieces connect.
+
+Claude will read the relevant files, using the read-only commands that your ``allow`` rules already permit, and
+summarize what it finds. The response is a very detailed and useful description of the project containing a
+table of the technologies in use, a project folder layout, a list describing how the pieces of code connect
+to each other, a description of the development workflow (even though tests don't exist yet), and finally a
+summary of the notable gaps and risks Claude spotted along the way, such as missing tests or undocumented
+configuration. Your results will differ slightly from run to run (since LLMs are essentially non-deterministic),
+but you should come away with a good mental map of the codebase.
+
+.. figure:: images/claude-desktop-explore-project.png
+    :width: 600px
+    :align: center
+
+    Claude Desktop - project analysis response
+
+
+What is the context?
+~~~~~~~~~~~~~~~~~~~~
+
+Everything Claude knows about your project during a session lives in its *context window*. This includes the
+contents of ``CLAUDE.md``, any skills it has loaded, the files it has read, the commands it has run along with
+their output, and every message in the conversation so far. The context window is finite, so as a session grows
+longer, older details can get compressed or dropped, and Claude may become less accurate or forgets earlier
+instructions.
+
+You can see how much of the window you have used in Claude Code Desktop by looking at the Context section of
+the **Activity Panel** on the right of the window (or by typing ``/context`` in the prompt box).
+
+.. figure:: images/claude-desktop-context-widget.png
+    :width: 600px
+    :align: center
+
+    Claude Desktop - context
+
+With the Sonnet 5.5 model in use, the context window has a limit of 1 million tokens. In the screenshot above,
+the widget is showing a limit of 400K (and 19% full) because it is set to auto-compact the context once it
+reaches that size, rather than waiting for the full 1 million tokens. Auto-compacting is Claude's way of
+summarizing the older parts of the conversation to make room for new work, while keeping key decisions,
+code changes, and project state. The auto-compact level can be set in the Context widget itself, or you can
+set it in your ``.claude/settings.json`` file using the ``autoCompactWindow`` option. This can also be done
+manually by typing ``/compact`` in the prompt box, optionally followed by instructions describing what Claude
+should preserve in the summary (for example, ``/compact focus on the architecture findings``). The Context
+widget also shows a breakdown of what is using the space, such as the system prompt, memory files, loaded skills,
+and the messages in the conversation, so you can tell at a glance where the tokens are going.
+
+Keeping an eye on the context is a good habit. If you are switching to an unrelated task, start a new session
+(or use ``/clear`` to start with a fresh context in the same session). The project exploration we just ran is a
+good example of why this matters, since reading many files can consume a large portion of the context.
+
+.. important:: Context Rot
+
+    Even when the context window is not full, quality can degrade as a session accumulates stale or irrelevant
+    material, such as outdated file contents, abandoned approaches, and long command output. This is sometimes
+    called *context rot*. If you notice Claude repeating mistakes, forgetting earlier decisions, or ignoring
+    instructions in ``CLAUDE.md``, don't keep pushing in the same session. Run ``/compact`` with instructions
+    describing what to keep, or start fresh with ``/clear``  or a new session and restate only what matters.
+
+    .. figure:: images/context-rot.png
+        :width: 600px
+        :align: center
+
+        Context Rot. Source: `Context Rot in LLM ? Context Engineering <https://medium.com/@neuraldev/context-rot-in-llm-context-engineering-b0cdbf4cde68>`_
 
 
 Additional Resources
@@ -387,3 +496,4 @@ Additional Resources
 * `Claude Hooks <https://code.claude.com/docs/en/hooks>`_
 * `uv <https://docs.astral.sh/uv/>`_
 * `Ruff <https://docs.astral.sh/ruff/>`_
+* `Context Rot in LLM ? Context Engineering <https://medium.com/@neuraldev/context-rot-in-llm-context-engineering-b0cdbf4cde68>`_

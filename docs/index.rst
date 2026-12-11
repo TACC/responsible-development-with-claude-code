@@ -14,7 +14,7 @@ Topics will include:
 * Go through the build/debug/test cycle.
 * Write unit tests.
 * Refactor the code.
-* Skills, sub-agents, and MCP servers.
+* Hooks, Skills, sub-agents, and MCP servers.
 * Remote control
 
 

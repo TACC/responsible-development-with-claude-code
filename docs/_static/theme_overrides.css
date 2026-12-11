@@ -1,3 +1,9 @@
 .wy-table-responsive table td {
 white-space: normal;
 }
+
+/* Wrap long lines only in .. code-block:: text blocks */
+.highlight-text pre {
+    white-space: pre-wrap !important;
+    word-break: break-word;
+}
