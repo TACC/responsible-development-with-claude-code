@@ -13,7 +13,7 @@ Topics will include:
 * Guiding Claude Code with CLAUDE.md and settings.json.
 * Go through the build/debug/test cycle.
 * Write unit tests.
-* Refactor the code.
+* Refactor the code (Plan mode).
 * Hooks, Skills, sub-agents, and MCP servers.
 * Remote control
 

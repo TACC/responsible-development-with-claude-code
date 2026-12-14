@@ -12,7 +12,7 @@ them. After completing this section, students should be able to:
 * Guide and customize the behavior of Claude Code with CLAUDE.md and settings.json.
 * Write unit tests.
 * Go through the build/debug/test cycle.
-* Refactor the code.
+* Refactor the code (Plan mode).
 
 Getting Started
 ---------------
@@ -486,6 +486,109 @@ good example of why this matters, since reading many files can consume a large p
         :align: center
 
         Context Rot. Source: `Context Rot in LLM ? Context Engineering <https://medium.com/@neuraldev/context-rot-in-llm-context-engineering-b0cdbf4cde68>`_
+
+
+Unit tests
+~~~~~~~~~~
+
+One of the issues that Claude mentioned in its project analysis was that both the ``README`` and ``CLAUDE.md``
+mention tests and running those tests to do verification after making any changes. However, the project does
+not actually contain any tests, so there is nothing for Claude to run when it verifies its work. Without a test
+suite, instructions like "run the tests after every change" in ``CLAUDE.md`` are misleading and Claude has no
+way to catch regressions. Let's ask Claude to create a basic suite of unit tests for the core functionality, and
+then update ``CLAUDE.md`` with any new testing information.
+
+.. code-block:: text
+    :caption: Claude Code Prompt
+
+    > Add tests for the all the todo commands. Make sure to cover at least the happy path for each one. Also, test what happens when the CSV doesn’t yet exist or if the CSV is malformed. Update @CLAUDE.md with any new testing information.
+
+.. figure:: images/claude-desktop-create-unit-tests.png
+    :width: 600px
+    :align: center
+
+    Claude Desktop - create unit tests
+
+Claude has explored the existing code and then built a test suite consisting of 22 tests. You should see a
+summary of what was added, and the project should now contain a new ``tests/`` directory with test files
+covering each todo command, along with fixtures that create temporary CSV files so the tests never touch your
+real data. ``CLAUDE.md`` should also have a new section describing how to run the tests (for example,
+``uv run pytest``). In this session, Claude also detects an issue with Malformed CSVs crashing with raw python
+exceptions and offers to fix it by catching the parsing errors and printing a clean, friendly error message
+instead (TodoError). Accept the fix so that the new tests pass and the CLI fails gracefully.
+
+.. figure:: images/claude-desktop-fix-malformed-csv-tests.png
+    :width: 600px
+    :align: center
+
+    Claude Desktop - fix malformed CSV tests
+
+We've now accepted the fix to the Malformed CSV handling and tests. Now would be a good time to commit our
+changes and push them back to GitHub.
+
+.. code-block:: text
+    :caption: Claude Code Prompt
+
+    > commit all changes and push to github
+
+Even though we're in ``auto`` mode, Claude is pausing and asking for our confirmation before running this command.
+If you remember our discussion of ``settings.json``, one of the permission rules we configured was an ``ask`` rule
+for any command that modifies a remote, like ``git push``, since pushing changes affects a remote repository
+that other people may depend on. Review the proposed command, and approve the action if everything looks correct.
+Once the push completes, open the repository on GitHub and confirm that the new ``tests/`` directory, the
+updated ``CLAUDE.md``, and the ``TodoError`` fix all appear in the latest commit.
+
+.. figure:: images/mini-todolist-github-repo-new-commit.png
+    :width: 600px
+    :align: center
+
+    Mini-todolist GitHub Repo - new commit in dev branch
+
+With the tests, the updated ``CLAUDE.md``, and the ``TodoError`` fix all committed and pushed, our project now
+has a safety net. From here on, Claude can run ``uv run pytest`` after each change and catch regressions right
+away, which makes the testing instructions in ``CLAUDE.md`` meaningful rather than misleading. Now let's point
+our attention at analyzing the code to check for any potential bugs, security issues, or edge cases that might
+give us issues. Rather than reading through every file ourselves, we can ask Claude to review the project and
+report back on what it finds.
+
+.. code-block:: text
+    :caption: Claude Code Prompt
+
+    > Review the todo code for potential bugs, security issues, and edge cases we haven't covered, such as empty descriptions, invalid IDs, or special characters in the CSV. Be specific about each finding and summarize them by severity, but don't change any files yet.
+
+.. figure:: images/claude-desktop-review-code.png
+    :width: 600px
+    :align: center
+
+    Claude Desktop - review code
+
+We can see that after reviewing the code, Claude has found 8 issues (3 medium and 5 low severity) in the todo
+code. Because we asked Claude not to change any files, nothing has been modified yet. Read through each finding
+and decide which ones are worth fixing for a small project like this one, since some of the low severity items
+may not justify the extra code and tests. After the review, Claude offers to fix issues 1-6 and document the
+other ones. Let's go ahead and OK that.
+
+.. figure:: images/claude-desktop-do-suggested-fixes.png
+    :width: 600px
+    :align: center
+
+    Claude Desktop - fix found issues
+
+Once Claude finishes applying the fixes, it ran ``uv run pytest`` to confirm that the new and existing
+tests all pass. These fixes created 15 more tests, bringing the total number to 41. We also now have 100%
+coverage with these tests. Take a moment to review the changes it made to the source files and the new tests
+it added, and make sure each fix matches the finding it was meant to address. Claude is also offering to commit
+and push these changes, let's do that and then verify the latest commit on GitHub.
+
+.. figure:: images/mini-todolist-github-repo-fixes-commit.png
+    :width: 600px
+    :align: center
+
+    Mini-todolist GitHub Repo - commit with review fixes in dev branch
+
+
+Plan Mode
+~~~~~~~~~
 
 
 Additional Resources
