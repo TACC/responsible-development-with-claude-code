@@ -2,7 +2,6 @@
 #
 # For the full list of built-in configuration values, see the documentation:
 # https://www.sphinx-doc.org/en/master/usage/configuration.html
-import sphinx_rtd_theme
 
 # -- Project information -----------------------------------------------------
 # https://www.sphinx-doc.org/en/master/usage/configuration.html#project-information
@@ -36,5 +35,10 @@ html_theme = 'sphinx_rtd_theme'
 def setup(app):
     app.add_css_file('theme_overrides.css')
     app.add_css_file('css/textstyles.css')
+    app.add_css_file('css/toggle.css')
 
-html_static_path = ['_static']
+html_static_path = ['_static', 'images/opor4-03_0.png']
+
+# Strip leading "> " (Claude Code), "$ " (shell), and ">>> " (Python) prompts
+copybutton_prompt_text = r"> |\$ |>>> |\.\.\. "
+copybutton_prompt_is_regexp = True
