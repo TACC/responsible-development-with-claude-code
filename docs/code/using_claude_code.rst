@@ -590,6 +590,190 @@ and push these changes, let's do that and then verify the latest commit on GitHu
 Plan Mode
 ~~~~~~~~~
 
+Up until now we've been using Claude in its default mode (auto) or manual mode, where it asks for permission
+before editing files or running commands that change our project. That works well for small, well-understood
+changes, but for a larger refactor we often want Claude to think through the approach before it touches anything.
+This is exactly what **Plan Mode** is for. In Plan Mode, Claude can read files, search the codebase, and ask
+clarifying questions, but it cannot modify any files. Instead, it researches the task and presents a step-by-step
+plan for you to review, adjust, and approve.
+
+You can cycle through the permission modes by pressing ``Shift+Tab`` until the plan mode indicator appears at
+the bottom of the prompt. Alternatively, you can start a new session directly in Plan Mode with
+``claude --permission-mode plan``.
+
+At this point, the mini-todolist Python project code is all in one file. That works for a small script, but it
+makes the code harder to test and extend, since the file handling, the business logic, and the argument parsing
+are all mixed together. Splitting the models, storage, and command-line interface logic into their own modules
+is a good candidate for Plan Mode, because the change touches several files and we want to agree on the approach
+before Claude edits anything. In addition, we've been working and committing our changes to the ``dev`` branch of
+our git repository, but with a large refactor like this one it's a good idea to create a new feature branch, such
+as ``refactor-todolist``, before starting. That way the ``dev`` branch stays stable, and if the refactor doesn't
+turn out the way we want, we can discard the branch without losing any of the work we've already pushed. If the
+refactor is successful, we can then create a pull request and merge the code back into the ``dev`` branch.
+
+Since we've been working in the same session for a while, let's start a new session (click the ``+ New`` button
+in the left sidebar), make sure the session is pointed at the ``mini-todolist`` project folder, switch to Plan
+Mode (click the Mode menu beneath the prompt box and select **Plan**),
+
+.. figure:: images/claude-desktop-plan-mode.png
+    :width: 600px
+    :align: center
+
+    Claude Desktop - new session and switch to Plan mode
+
+and use the following prompt:
+
+.. code-block:: text
+    :caption: Claude Code Prompt
+
+    > In order to improve readability, testability, and upgradability, refactor the code to split it into models, storage and cli modules. Make sure to also upgrade the tests, documentation, and @CLAUDE.md as well. Do this change in a new git branch called "refactor-todolist" based on the "dev" branch. When the changes are finally tested and validated, create a pull request to merge them back into the "dev" branch.
+
+In this case, Claude didn't need to ask any clarifying questions since the refactor is relatively straightforward.
+It has presented its plan, so read it carefully. There are now three options: reject the plan outright, ask Claude
+to revise it, or accept the plan and switch to auto mode to implement it.
+
+.. figure:: images/claude-desktop-presenting-plan.png
+    :width: 600px
+    :align: center
+
+    Claude Desktop - presenting the refactor plan
+
+Let's select "Accept and use auto mode" so Claude will leave Plan Mode and begin implementing the changes,
+testing and validating along the way to confirm that nothing breaks. After it is done, it will again ask your
+permission to push the ``refactor-todolist`` branch to the remote repository and create the pull request against
+the ``dev`` branch. Review the pull request description and the changed files on GitHub, and if everything
+looks correct, approve the request so Claude can proceed.
+
+Once Claude is finished, in your browser head over to your GitHub repository
+(https://github.com/<user>/mini-todolist) and open the **Pull requests** tab to find the pull request that
+Claude created.
+
+.. figure:: images/mini-todolist-pull-requests.png
+    :width: 600px
+    :align: center
+
+    Mini-todolist GitHub Repo - pull requests
+
+Click on it and look over the summary that Claude provided. If you want, click on the **Files changed** tab to
+see the list of changed files and differences one more time.
+
+.. figure:: images/mini-todolist-pull-request-summary.png
+    :width: 600px
+    :align: center
+
+    Mini-todolist GitHub Repo - pull request summary
+
+If you're satisfied with the result, click on the **Overview** tab, then click the green **Merge pull request**
+button, and then click **Confirm merge** when prompted to merge the pull request into the ``dev`` branch.
+
+.. figure:: images/mini-todolist-merge-pull-request.png
+    :width: 600px
+    :align: center
+
+    Mini-todolist GitHub Repo - merge pull request
+
+Now that the refactored code has been merged into the ``dev`` branch, you can have Claude switch back to your
+local project and pull the latest changes so that your local copy matches the remote repository.
+
+.. code-block:: text
+    :caption: Claude Code Prompt
+
+    > Now that the pull request has been merged, switch back to the dev branch and pull in the changes
+
+.. figure:: images/claude-desktop-switch-back-to-dev.png
+    :width: 600px
+    :align: center
+
+    Claude Desktop - switch back to dev branch, pull in changes
+
+The ``refactor-todolist`` branch is no longer needed, and Claude offers to clean it up for you. Let's do that.
+
+.. code-block:: text
+    :caption: Claude Code Prompt
+
+    > Yes, let's cleanup the refactor-todolist branch
+
+Claude will ask for permission to do the delete, and then take care of it mentioning that it left the other
+remote branches intact.
+
+.. figure:: images/claude-desktop-delete-refactor-branch.png
+    :width: 600px
+    :align: center
+
+    Claude Desktop - delete the refactor branch
+
+
+File annotations
+~~~~~~~~~~~~~~~~
+
+A final interesting feature of Claude Code Desktop is the ability to annotate files directly in the File or
+Diff view and have Claude act on those comments. In the Diff view, this works much like leaving review comments
+on a pull request: hover over a line of code, click the comment icon that appears, and type a short note
+describing what you would like changed. You can add as many annotations as you need across one or more files,
+and when you're done, submit them and Claude will work through each comment in turn, updating the code
+accordingly.
+
+This also works in the File view. Let's open it up by clicking in the upper-right corner of Claude to show
+the right side panel and then selecting the **Files** tab to browse the project's file tree.
+
+.. figure:: images/claude-desktop-file-viewer.png
+    :width: 600px
+    :align: center
+
+    Claude Desktop - file viewer
+
+In the file tree, expand the ``src`` folder and click on the file ``cli.py`` which will then open it in the
+viewer to the left. Scroll down to the last line after the **main** method and hover over the line number which
+will show a blue plus symbol. Click on that blue plus symbol to open a text box allowing you to add a comment.
+
+.. code-block:: text
+
+    > This file doesn't have an if __name__ == "__main__" guard to run the main function. Add it.
+
+After hitting **Enter** in the comment box, your comment is added to the prompt.
+
+.. figure:: images/claude-desktop-comment-added-to-prompt.png
+    :width: 600px
+    :align: center
+
+    Claude Desktop - comment added to prompt
+
+With that added, have Claude address any added comments and make sure that everything still works.
+
+.. code-block:: text
+    :caption: Claude Code Prompt
+
+    > Address my comments and make sure everything still works
+
+Claude will add the guard to ``cli.py`` and then run the application and the tests to confirm that nothing broke.
+When it finishes, you can see in the File view that the ``if __name__ == "__main__":`` block has been added to
+``cli.py``.
+
+.. figure:: images/claude-desktop-comment-addressed.png
+    :width: 600px
+    :align: center
+
+    Claude Desktop - comment addressed and main guard added to cli.py
+
+Annotations are a convenient way to give Claude precise, line-level feedback without having to describe where
+in the file a change belongs. Whether you leave a comment in the File view or in the Diff view, Claude sees
+exactly which line you meant and can act on it directly, which makes this a natural fit for quick fixes and
+code review follow-ups.
+
+With the peace of mind knowing that Claude has run all of the tests and linted the code, we can safely commit
+this change to the ``dev`` branch and push it to GitHub after allowing the git push command.
+
+.. code-block:: text
+    :caption: Claude Code Prompt
+
+    > Commit all changes and push to GitHub
+
+.. figure:: images/claude-desktop-comment-changes-pushed.png
+    :width: 600px
+    :align: center
+
+    Claude Desktop - comment changes committed and pushed to GitHub
+
 
 Additional Resources
 --------------------
